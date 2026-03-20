@@ -21,8 +21,10 @@ It is a **multilayer perceptron (MLP)** — the most fundamental type of neural 
 ## Project structure
 
 ```
-shirt-nn/
-├── main.c      Entry point — loads data, trains, predicts
+pickly/
+├── main.c      Entry point — loads data, trains, calls cli
+├── cli.h       Command line interface declarations
+├── cli.c       Argument parsing and usage printing
 ├── nn.h        Network type and function declarations
 ├── nn.c        Forward pass, backpropagation, training loop
 ├── data.h      Sample type and constants
@@ -121,12 +123,35 @@ Rebuild with `make` and run again.
 
 ---
 
-## Predicting a new shirt
+## Predicting a shirt from the command line
 
-Add a call to `nn_predict()` in `main.c`:
+Pass the 5 shirt properties as arguments directly when running:
 
-```c
-nn_predict(&net, "Purple", "Dinosaur", "Soft cotton", "Regular", "Regular t-shirt");
+```bash
+./pickly <color> <print> <fabric> <fit> <style>
+```
+
+Example:
+
+```bash
+./pickly Orange Dinosaur "Soft cotton" Regular "Regular t-shirt"
+  BUY (100%)  —  Orange, Dinosaur, Soft cotton, Regular, Regular t-shirt
+```
+
+Field values:
+
+```
+color  : Orange | White | Black | Blue | Red | Green | Other
+print  : Dinosaur | None | Abstract | Text/logo
+fabric : "Soft cotton" | Polyester | "Rough cotton" | Blend
+fit    : Regular | Slim | "Too tight" | "Too loose"
+style  : "Regular t-shirt" | Sleeveless | "Button shirt"
+```
+
+Running with no arguments prints the built-in examples:
+
+```bash
+./pickly
 ```
 
 ---
